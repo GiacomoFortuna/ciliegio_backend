@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# runtime data
+uploads/
+
+# archives / exports
+*.zip
+
+# build artifacts (Hostinger placeholders)
+build/
+dist/
+
+# legacy frontend build output (backend is API-only)
+public/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
