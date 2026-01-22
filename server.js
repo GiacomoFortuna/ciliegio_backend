@@ -1179,9 +1179,15 @@ async function bootstrap() {
 
   // Connect to Mongo (retry); only run DB migrations once connected.
   const connected = await connectMongoWithRetry(isProd);
-  if (connected) {
-    await migrateLegacyContentToContentSections();
+  if (!connected) {
+    if (isProd) {
+      throw new Error('MongoDB connection failed after retries');
+    }
+    console.warn('[mongo] connection not established; continuing without DB in non-production');
+    return;
   }
+
+  await migrateLegacyContentToContentSections();
 }
   // Error handler per multer e altri errori non catturati esplicitamente
 bootstrap().catch((err) => {
